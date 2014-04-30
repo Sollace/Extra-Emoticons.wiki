@@ -16,7 +16,7 @@ search_term: a name to be used as a trigger term by the search. When that term i
 name: a name to be shown on the button  
 emotes: an array of urls to the images you want to use for emoticons.  
 
-Example:
+Example:  
     var emotes = [
         "http:\\url\to\image\1|optional_name_for_emote",
         "http:\\url\to\image\2",
@@ -28,7 +28,7 @@ There is also support for non-image emoticons such as in the Kaomoji Pack. For t
 
 It works similarly to addEmoticons except that you give it an array of plain text instead.
 
-Example:
+Example:  
     var raws = [
         "text|optional_description_for_emote",
         "text",
