@@ -6,9 +6,10 @@ Firstly you should add the necessary header tags to your script:
 
 The @require is used to specify code that is needed for this script to be run (in this case Extra Emoticons Core). The @include tags simply says that this script runs on fimfiction.net.
 
+You will then be able to access methods from the api though the **ExtraEmotes** variable.
 The api will then make available some methods you can use to specify the contents for your Emoticon Pack.
 
-The basic one you are most likely to want to use is **addEmoticon**.  
+The basic one you are most likely to want to use is **ExtraEmotes.addEmoticon**.  
 
 It takes four parameters:  
 * **tag:** a short-hand for the emoticons set  
@@ -26,12 +27,12 @@ Example:
         "http:\\url\to\image\2",
         ... etc
     ];
-    addEmoticons("eg", "Example", "An Example", emotes);
+    ExtraEmotes.addEmoticons("eg", "Example", "An Example", emotes);
 
 
 
 
-To make a set of non-image emoticons like the Kaomoji Pack you can use **addRaw**. It works similarly to **addEmoticons** except that you give it an array of plain text instead.  
+To make a set of non-image emoticons like the Kaomoji Pack you can use **ExtraEmotes.addRaw**. It works similarly to **ExtraEmotes.addEmoticons** except that you give it an array of plain text instead.  
 
 Example:  
 
@@ -40,8 +41,20 @@ Example:
         "text",
         ... etc
     ];
-    addRaw("eg", "Example", "An Example", raws);
+    ExtraEmotes.addRaw("eg", "Example", "An Example", raws);
 
 Also since there are no images with these types of emoticons it will use a default image for the button or you can specify your own by adding its url as a fifth parameter like so.  
 
-    addRaw("eg", "Example", "An Example", raws, "http:\\www ...\super_cool_image.png);
+    ExtraEmotes.addRaw("eg", "Example", "An Example", raws, "http:\\www ...\super_cool_image.png);
+
+The api also includes a logging mechanism. To access it simply get the logger object through **ExtraEmotes.getLogger**. By default the logger is **stopped** so make sure to call **logger.Start** before trying to use it.
+
+The logger has the following methods:
+* **Start(level)** - starts logging with the optional specified minimum level for messages to be displayed.
+* **Stop()** - stops logging
+* **Pause()** - pauses logging
+* **Continue()** - continues logging after being paused
+* **Log(message)** - logs a generic/informative message (level of 0)
+* **Error(message)** - logs an error message (level 1)
+* **Severe(message)** - logs a severe error (level 2) (will always display)
+* **SeverException(message, e)** - logs a severe error with an exception (level 2) (will always display)
