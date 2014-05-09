@@ -73,7 +73,7 @@
 
 </ul></td></tr>
 <tr><td>
-    <a href="http://www.fimfiction.net/user/Shadow+Stars">Shadow Stars</a>
+    <a href="http://www.fimfiction.net/user/InversionZone">InversionZone/Shadow Stars</a>
 </td><td><ul>
 
 <li>Nyx UMAD</li>
@@ -111,6 +111,7 @@
 <li>Sexy Pony rumble</li>
 <li>Sexy Pony spike</li>
 <li>dtiara_mad</li>
+<li>button_stache</li>
 
 </ul></td></tr>
 </table>
