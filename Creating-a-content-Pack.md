@@ -47,6 +47,34 @@ Also since there are no images with these types of emoticons it will use a defau
 
     ExtraEmotes.addRaw("eg", "Example", "An Example", raws, "http:\\www ...\super_cool_image.png);
 
+----
+
+For extra control over which images get changed into an emoticon you can use **ExtraEmotes.addUrlMatcher**
+
+Exmple:
+
+    ExtraEmotes.addUrlMatcher(function(img_url, emoticon_url) {
+         return false;
+    });
+
+By default Extra Emoticons will be able to recognise deviantart images using the id at the end of the url.
+eg. http://orig11.deviantart.net/fa66/f/2012/366/d/5/clapping_pony_icon___vinyl_scratch_by_taritoons-**d5pw0yp**.gif
+
+Because of that you can change these types of urls in any way, provided the end of it remains the same, and Extra Emoticons will still be able to identify them as equivalent.
+
+
+The function used looks like this:
+
+      function(url, match) {
+        if (url.indexOf('.deviantart.') != -1) {
+          url = url.split('-').reverse()[0].split('.')[0];
+          match = match.split('/').reverse()[0].split('-').reverse()[0].split('.')[0];
+          return url == match;
+        }
+        return false;
+      }
+
+------
 The api also includes a logging mechanism. To access it simply get the logger object through **ExtraEmotes.getLogger**. By default the logger is **stopped** so make sure to call **logger.Start** before trying to use it.
 
 The logger has the following methods:
